@@ -27,9 +27,45 @@
  *
  *  RETURNS: a pointer to any node in the cycle (the starting point).
  * -------------------------------------------------------------------- */
+
+static void sattoloAlgorithm(void **arr, int count){
+    
+    if(count < 2){
+        return;
+    }
+    for(int i = count - 1; i >= 1; i--){
+        int j = rand () % i;
+        void *temp = arr[j];
+        arr[j] = arr[i];
+        arr[i] = temp;
+    }
+}
+
 void *build_chain(void *buf, size_t n_nodes, size_t stride) {
     (void)buf; (void)n_nodes; (void)stride;
-    return NULL;   /* <-- replace */
+    
+    char *p = (char *) buf;
+    
+    void **m = malloc(n_nodes * sizeof(void));
+    
+    if(!m){
+        return NULL;
+    }
+    
+    for(size_t i = 0; i < n_nodes; i++){
+        m[i] = p + i * stride;
+    }
+
+    sattoloAlgorithm(m, (int)n_nodes);
+
+    for(size_t i = 0; i < n_nodes; i++){
+        *(void **)m[i] = m[(i + 1)  % n_nodes] ; 
+}
+
+    void *startingPoint = m[0];
+    free(m);
+    return startingPoint;
+
 }
 
 /* -----------------------------------------------------------------------
