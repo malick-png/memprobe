@@ -46,7 +46,7 @@ void *build_chain(void *buf, size_t n_nodes, size_t stride) {
     
     char *p = (char *) buf;
     
-    void **m = malloc(n_nodes * sizeof(void));
+    void **m = malloc(n_nodes * sizeof(void *));
     
     if(!m){
         return NULL;
