@@ -44,6 +44,9 @@ static void sattoloAlgorithm(void **arr, int count){
 void *build_chain(void *buf, size_t n_nodes, size_t stride) {
     (void)buf; (void)n_nodes; (void)stride;
     
+    if (!buf || n_nodes ==0){
+        return NULL;
+    }
     char *p = (char *) buf;
     
     void **m = malloc(n_nodes * sizeof(void *));
@@ -98,6 +101,37 @@ void *build_chain(void *buf, size_t n_nodes, size_t stride) {
  *     get to the true cost. An average measures the noise too.
  * -------------------------------------------------------------------- */
 double chase_ns_per_access(void *start, size_t n_accesses) {
-    (void)start; (void)n_accesses;
-    return 0.0;   /* <-- replace */
+   
+
+    void *p = start;
+
+    for (size_t i = 0; i < n_accesses; i++){
+        p = *(void**)p;
+    }
+
+    __asm__ volatile("" : : "r"(p) : "memory");
+
+    double smallest = -1.0;
+    const int repeats = 5;
+
+    for(int i = 0; i < repeats; i++){
+        p = start;
+        size_t n = n_accesses;
+
+        double t0 = now_seconds();
+
+        while (n--) {p = *(void**)p; }
+
+        __asm__ volatile("" : : "r"(p) : "memory");
+
+        double t1 = now_seconds();
+
+        double ns_per_access = (t1 - t0) * 1e9 / (double) n_accesses;
+
+        if( smallest < 0.0 ||ns_per_access < smallest){
+            smallest = ns_per_access;
+        }
+
+    }
+    return smallest;
 }
