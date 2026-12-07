@@ -22,9 +22,32 @@ int cmd_line(const char *csv_path) {
 
     /* TODO: for stride in 4,8,...,1024 -- allocate, build_chain,
      *       chase_ns_per_access, print and write a row.           */
-    (void)csv;
+    size_t size = 64 * 1024 * 1024;
 
-    fprintf(stderr, "cmd_line: not implemented yet\n");
+    for (size_t stride = 8; stride <= 1024; stride = stride * 2){
+
+    size_t n_nodes = size / stride;
+    void *buf = alloc_aligned(64, size);
+    if (!buf) {
+            if (csv) fclose(csv);
+            return 1;
+        }
+
+    void *startingPoint = build_chain(buf, n_nodes, stride);
+    if(!startingPoint){
+        free_aligned(buf);
+        if (csv) fclose(csv);
+        return 1;
+    }
+
+    double ns_per_access = chase_ns_per_access(startingPoint, n_nodes);
+
+    printf("%zu,%.3f,%zu\n", stride, ns_per_access, n_nodes);
+    if(csv) fprintf(csv, "%zu,%.3f,%zu\n", stride, ns_per_access, n_nodes);
+
+    free_aligned(buf);
+    }
+
     if (csv) fclose(csv);
-    return 1;
+    return 0;
 }
