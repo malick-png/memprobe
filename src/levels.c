@@ -25,9 +25,38 @@ int cmd_levels(const char *csv_path) {
     if (csv_path && !csv) return 1;
 
     /* TODO: for ws = 1024; ws <= 256MiB; ws *= 1.25 ... */
-    (void)csv;
+    size_t maxWorkingSet = 256 * 1024 * 1024;
+    size_t stride = 64;
+    double assumedGhz = 3.5;
 
-    fprintf(stderr, "cmd_levels: not implemented yet\n");
+    for (size_t ws = 1024; ws <= maxWorkingSet; ws = ws * 1.25){
+
+        size_t n_nodes = ws / stride;
+        size_t used = n_nodes * stride;
+        size_t n_accesses = n_nodes;
+        if (n_accesses < 1000000) n_accesses = 1000000;
+
+        void *buf = alloc_aligned(64, used);
+    if (!buf) {
+            if (csv) fclose(csv);
+            return 1;
+        }
+
+    void *startingPoint = build_chain(buf, n_nodes, stride);
+    if(!startingPoint){
+        free_aligned(buf);
+        if (csv) fclose(csv);
+        return 1;
+    }
+    double ns_per_access = chase_ns_per_access(startingPoint, n_accesses);
+    double cycles = ns_per_access * assumedGhz;
+
+    printf("%zu,%.3f,%.3f,%zu\n", used, ns_per_access, cycles, n_accesses);
+        if (csv) fprintf(csv, "%zu,%.3f,%.3f,%zu\n", used, ns_per_access, cycles, n_accesses);
+
+        free_aligned(buf);
+    }
+
     if (csv) fclose(csv);
-    return 1;
+    return 0;
 }
