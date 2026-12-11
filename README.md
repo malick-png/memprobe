@@ -22,3 +22,8 @@ Nothing to install. Fork this repository (keep it public), then:
 Everything else came with the template.
 
 <!-- TODO: cite Sattolo's algorithm; disclose any AI use per the syllabus. -->
+M. C. Wilson, “Sattolo’s Algorithm,” June 2004. Accessed: Dec. 11, 2026. [Online]. Available: https://algo.inria.fr/seminars/sem03-04/wilson2-slides.pdf
+“Sattolo Cycle,” Rosetta Code, Feb. 13, 2024. https://rosettacode.org/wiki/Sattolo_cycle (accessed Dec. 11, 2026).
+
+I used Claude to break down the memprobe instructions document to gain an understanding of the projects scope and requirements.
+I asked Claude to make me a powerpoint to read as I worked through the project.
