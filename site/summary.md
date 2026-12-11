@@ -5,6 +5,6 @@ virtual machines: treat the spread as real uncertainty.
 
 | architecture   |   runs |   fastest ns |   slowest ns |   ratio | first knee   | worst run-to-run spread   |
 |:---------------|-------:|-------------:|-------------:|--------:|:-------------|:--------------------------|
-| arm64-apple    |      3 |         0.99 |        136.6 |   137.6 | 7.3 MiB      | 17.1x                     |
-| arm64-linux    |      3 |         1.18 |        136.1 |   115.5 | 9.2 MiB      | 2.9x                      |
-| x86_64-linux   |      3 |         1.24 |        138.6 |   111.7 | 28.4 KiB     | 3.5x                      |
+| arm64-apple    |      5 |         1.01 |        141.8 |   140.8 | 7.3 MiB      | 17.1x                     |
+| arm64-linux    |      5 |         1.18 |        135.7 |   115.2 | 11.5 MiB     | 2.9x                      |
+| x86_64-linux   |      5 |         1.09 |        143.8 |   132.2 | 28.4 KiB     | 4.7x                      |
