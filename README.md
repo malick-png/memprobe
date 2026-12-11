@@ -26,4 +26,4 @@ M. C. Wilson, “Sattolo’s Algorithm,” June 2004. Accessed: Dec. 11, 2026. [
 “Sattolo Cycle,” Rosetta Code, Feb. 13, 2024. https://rosettacode.org/wiki/Sattolo_cycle (accessed Dec. 11, 2026).
 
 I used Claude to break down the memprobe instructions document to gain an understanding of the projects scope and requirements.
-I asked Claude to make me a powerpoint to read as I worked through the project.
+I asked Claude to make me a powerpoint to read as I worked through the project. The document is called memprobe_study_guide. It is  under my project files.
